@@ -4,15 +4,15 @@ local fb = require('firebase'):new('my-project')
 ```
 Auth with legacy Firebase database token
 ```lua
-assert(fb.auth:auth_legacy('pei6phah4oow9Uloosai0aiheD2IXoo4eiC0Aik7'))
+fb.auth:auth_legacy('pei6phah4oow9Uloosai0aiheD2IXoo4eiC0Aik7')
 ```
 Auth with user email
 ```lua
-assert(fb.auth:auth_legacy('Yohph5choh2iePeig4chiephooleegae2Shaetoo', 'project-user@gmail.com', 'oHaheiv8', true))
+fb.auth:auth_legacy('Yohph5choh2iePeig4chiephooleegae2Shaetoo', 'project-user@gmail.com', 'oHaheiv8', true)
 ```
 Auth with service account file
 ```lua
-assert(fb.auth:auth_service_account('my-project-firebase-adminsdk-ohhe6-peudiquoo2.json'))
+fb.auth:auth_service_account('my-project-firebase-adminsdk-ohhe6-peudiquoo2.json')
 ```
 Get all users
 ```lua
