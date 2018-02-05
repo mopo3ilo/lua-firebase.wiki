@@ -26,10 +26,14 @@ Get users with 'Tom' as first name
 ```lua
 local users = fb.database:read('/users', { orderBy = 'first_name', equalTo = 'Tom' })
 ```
-Print users id, first name, avatar filename ang download avatar file
+Print users id, first name, avatar filename, download avatar file and remove bad user
 ```lua
 for id, user in pairs(users) do
-  print(id, user.first_name, user.avatar)
-  fb.storage:download('/' .. user.avatar, string.format('avatars/&s.jpg', id))
+  if user.last_name == 'Hardy' then
+    fb.database:remove(string.format('/users/%s', user.last_name))
+  else
+    print(id, user.first_name, user.avatar)
+    fb.storage:download('/' .. user.avatar, string.format('avatars/&s.jpg', id))
+  end
 end
 ```
