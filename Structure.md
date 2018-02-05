@@ -1,0 +1,10 @@
+# Session table
+`session = {  TYPE
+  TOKEN_TYPE
+  ACCESS_TOKEN
+  CLIENT_EMAIL
+  PRIVATE_KEY
+  API_KEY
+  ID_TOKEN
+  REFRESH_TOKEN
+}`
