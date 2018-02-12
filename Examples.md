@@ -30,7 +30,7 @@ Print users id, first name, avatar filename, download avatar file and remove bad
 ```lua
 for id, user in pairs(users) do
   if user.last_name == 'Hardy' then
-    fb.database:remove(string.format('/users/%s', user.last_name))
+    fb.database:remove(string.format('/users/%s', id))
   else
     print(id, user.first_name, user.avatar)
     fb.storage:download('/' .. user.avatar, string.format('avatars/&s.jpg', id))
